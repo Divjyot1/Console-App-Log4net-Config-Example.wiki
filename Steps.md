@@ -3,14 +3,19 @@ Download Log4net from Nuget : https://www.nuget.org/packages/log4net/
 VS install using Package Manger Console: Install-Package log4net
 
 In AssemblyInfo.cs add reference: 
-     `[assembly: log4net.Config.XmlConfigurator(Watch = true)]`
+```csharp
+[assembly: log4net.Config.XmlConfigurator(Watch = true)]
+```
 
 App.config must be added as first child:
-    <configSections>
-    <section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler,log4net" >
-    </configSections>
-App.config add log4net tag:
+```xml
+<configSections>
+<section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler,log4net" >
+</configSections>
+```
 
+App.config add log4net tag:
+```xml
     <log4net>
     <appender name="ConsoleAppender" type="log4net.Appender.ColoredConsoleAppender">
       <layout type="log4net.Layout.PatternLayout">
@@ -56,18 +61,13 @@ App.config add log4net tag:
       <level value="INFO" />
     </logger>
   </log4net>
-
+```
 Test in Program.cs in Main function:
+```csharp
     class Program
     {
-       static string StrOrganizationUri = string.Empty;
-        static string StrUserName = string.Empty;
-        static string StrPassword = string.Empty;
-       static IOrganizationService service;
-
         static void Main(string[] args)
         {
-
             log4net.Config.XmlConfigurator.Configure();
             log4net.ILog log = log4net.LogManager.GetLogger("Program");
             log.Debug("THis is sadi's world!");
@@ -78,3 +78,4 @@ Test in Program.cs in Main function:
             Console.ReadLine();
         }
     }
+```
