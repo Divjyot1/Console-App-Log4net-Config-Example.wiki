@@ -1,22 +1,22 @@
 Welcome to the Console-App-Log4net-Config-Example wiki!
 
-Download Log4net from Nuget : https://www.nuget.org/packages/log4net/
+1. Download Log4net from Nuget : https://www.nuget.org/packages/log4net/
 
-VS install using Package Manger Console: Install-Package log4net
+2. VS install using Package Manger Console: Install-Package log4net
 
-In AssemblyInfo.cs add reference: 
+3. In AssemblyInfo.cs add reference: 
 ```csharp
 [assembly: log4net.Config.XmlConfigurator(Watch = true)]
 ```
 
-App.config must be added as first child:
+4. App.config must be added as first child:
 ```xml
 <configSections>
 <section name="log4net" type="log4net.Config.Log4NetConfigurationSectionHandler,log4net" >
 </configSections>
 ```
 
-App.config add log4net tag:
+5. App.config add log4net tag:
 ```xml
     <log4net>
     <appender name="ConsoleAppender" type="log4net.Appender.ColoredConsoleAppender">
@@ -64,7 +64,7 @@ App.config add log4net tag:
     </logger>
   </log4net>
 ```
-Test in Program.cs in Main function:
+6. Test in Program.cs in Main function:
 ```csharp
     class Program
     {
